@@ -1,5 +1,7 @@
 # Reconfiguring Independent Sets at Logarithmic Treewidth
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136339.svg)](https://doi.org/10.5281/zenodo.25136339)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · Research preprint, 12 December 2026
 
 [Read the paper](paper/main.pdf) · [TeX](paper/main.tex) · [Formal guarantee](lean/MMScheme.lean) · [Reference solver](verification/solver.py)

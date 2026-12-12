@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "A deterministic path-producing PTAS for MaxMin Independent Set Reconfiguration on graphs of logarithmic treewidth, and an EPTAS for effectively sublogarithmic width. Answers ICALP 2026 article 108, §1.1. No EPTAS is claimed at the full logarithmic width bound.",
   "verification": "15 Lean 4.33.1 modules and 64 standard-only probes verify the search, approximation, path and size bounds. Five exact Python suites and independent clean replay passed. Dynamic programming and running time are justified in the paper.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25136339"
 }
