@@ -1,0 +1,3 @@
+separator: {'at_least_two_marks': 82928, 'graphs_with_supports': 59658, 'separator_checks': 3818112}
+adaptive: {'adaptive_descents': 57, 'bank_bank': 77, 'bank_cut': 50, 'cut_cut': 23, 'descents_blocking_later_vertices': 57, 'fan_instances': 33, 'large_nodes': 65, 'single_edits': 403086, 'small_terminals': 25, 'tight_depth': 9, 'tight_trimming': 15}
+PASS

@@ -1,0 +1,19 @@
+{
+  "accepted_above_optimum": 5,
+  "bank_descents": 4,
+  "bank_edits": 2732,
+  "bank_stocks": 5,
+  "cut_only_edits": 24,
+  "cut_only_paths": 3,
+  "edits_q0": 19388,
+  "graphs": 76,
+  "layouts": 152,
+  "mis_domains": 2198,
+  "ordered_solves": 10360,
+  "rejected_center_targets": 2,
+  "slack_bank_descents": 1,
+  "slack_bank_edits": 16,
+  "slack_cut_edits": 128,
+  "slack_cut_paths": 4,
+  "targets_q0": 10384
+}

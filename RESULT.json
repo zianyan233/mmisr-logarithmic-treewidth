@@ -1,0 +1,56 @@
+{
+  "status": "SOLVED",
+  "headline": "MaxMin Independent Set Reconfiguration: a PTAS for logarithmic treewidth and an EPTAS for every effectively sublogarithmic width bound.",
+  "source": "https://doi.org/10.4230/LIPIcs.ICALP.2026.108",
+  "question": "Section 1.1, page 108:5, superconstant-treewidth approximation schemes under token addition/removal.",
+  "theorems": [
+    "For integer r >= 5 and treewidth k, a deterministic TAR path of value >= (1-4/r) OPT is found in time 2^O(r^2 (k+1)) n^O(1).",
+    "At positive target p with q=floor(p/r), all p-feasible instances are accepted, and acceptance gives a path of value >= p-4q.",
+    "For fixed positive C there is a PTAS at k <= C log n and an EPTAS at every width bound g(n)=o(log n) with a computable rate."
+  ],
+  "scope_limits": [
+    "No EPTAS claim at full logarithmic treewidth.",
+    "An accepted target need not be feasible; the returned value is the minimum on the witness path.",
+    "Proof of the efficient implementation and running time is in the paper. The kernel certifies the finite combinatorial construction and bounds, not wall-clock complexity."
+  ],
+  "lean_files": [
+    "lean/MMBanks.lean",
+    "lean/MMBase.lean",
+    "lean/MMBuild.lean",
+    "lean/MMChecks.lean",
+    "lean/MMComponents.lean",
+    "lean/MMCount.lean",
+    "lean/MMDesc.lean",
+    "lean/MMGroups.lean",
+    "lean/MMLift.lean",
+    "lean/MMOpt.lean",
+    "lean/MMRooted.lean",
+    "lean/MMRoute.lean",
+    "lean/MMScheme.lean",
+    "lean/MMSize.lean",
+    "lean/MMSplit.lean"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_entry_points": [
+    "MaxMin.certified",
+    "MaxMin.Rooted.scheme",
+    "MaxMin.largest"
+  ],
+  "lean_axiom_reports": 64,
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "exact_checks": [
+    "exhaustive.py",
+    "adaptive_exact.py",
+    "relay_exact.py",
+    "require_cut.py",
+    "sharp_exact.py"
+  ],
+  "verify_cmd": "sha256sum -c SHA256SUMS && (cd lean && lake exe cache get) && bash verification/check.sh",
+  "independent_replay": "PASS: separate cold project build with the same pinned dependencies; all 64 axiom reports and five exact test outputs matched.",
+  "publication_status": "Research preprint; not peer reviewed."
+}

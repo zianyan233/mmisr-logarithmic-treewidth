@@ -1,0 +1,13 @@
+name = "maxmin_reconfiguration"
+version = "1.0.0"
+defaultTargets = ["MaxMinReconfiguration"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "MaxMinReconfiguration"
+roots = ["MMBanks", "MMBase", "MMBuild", "MMChecks", "MMComponents", "MMCount", "MMDesc", "MMGroups", "MMLift", "MMOpt", "MMRooted", "MMRoute", "MMScheme", "MMSize", "MMSplit"]
+leanOptions = {warningAsError = true}

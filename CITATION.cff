@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint if you use this result or its verification software."
+title: "Reconfiguring Independent Sets at Logarithmic Treewidth"
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+keywords:
+  - combinatorial reconfiguration
+  - independent sets
+  - treewidth
+  - approximation schemes
+  - Lean 4

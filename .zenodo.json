@@ -1,0 +1,14 @@
+{
+  "title": "Reconfiguring Independent Sets at Logarithmic Treewidth",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>A deterministic path-producing PTAS for MaxMin Independent Set Reconfiguration on graphs of logarithmic treewidth, and an EPTAS for effectively sublogarithmic width. Answers ICALP 2026 article 108, §1.1. No EPTAS is claimed at the full logarithmic width bound.</p><p>15 Lean 4.33.1 modules and 64 standard-only probes verify the search, approximation, path and size bounds. Five exact Python suites and independent clean replay passed. Dynamic programming and running time are justified in the paper.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "version": "1.0.0"
+}

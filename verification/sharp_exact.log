@@ -1,0 +1,5 @@
+r=6 q=1 n=1054 opt=6 witness=2 mode=solve edits=2105
+r=8 q=1 n=1514 opt=8 witness=4 mode=solve edits=3025
+r=12 q=1 n=2626 opt=12 witness=8 mode=solve edits=5249
+r=8 q=2 n=2618 opt=16 witness=8 mode=links edits=5231
+PASS

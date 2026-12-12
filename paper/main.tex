@@ -1,0 +1,155 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,unicode-math,lmodern}
+\usepackage[a4paper,top=24mm,bottom=23mm,left=26mm,right=26mm,headheight=13pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{143B55}
+\definecolor{accent}{HTML}{126359}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Reconfiguring Independent Sets at Logarithmic Treewidth},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 0.6pt}
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\head}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\done}{\hfill\(\square\)}
+\AtBeginDocument{\renewcommand{\setminus}{\mathbin{\backslash}}}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\cc}{\mathcal{C}}
+\newcommand{\NN}{\mathcal{N}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Reconfiguring independent sets at logarithmic treewidth}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{accent}%
+Approximation algorithms\enspace /\enspace Research preprint\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.7pt}{15.2pt}\selectfont
+\thispagestyle{plain}
+{\small\bfseries\color{accent} RESEARCH PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}\par
+\vspace{8pt}
+{\huge\color{ink}\bfseries Reconfiguring Independent Sets\\[4pt]at Logarithmic Treewidth}\par
+\vspace{5pt}
+{\large Yuanhongde Wang}\qquad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{6pt}{\color{accent}\hrule}\vspace{7pt}
+\lead{Abstract.} On graphs of treewidth \(k\), we give a deterministic \((1+\varepsilon)\)-approximation for MaxMin Independent Set Reconfiguration in time \(2^{O((1+1/\varepsilon)^2(k+1))}n^{O(1)}\). The algorithm outputs a sequence of single-vertex edits. It gives a PTAS at treewidth \(O(\log n)\), and an EPTAS, more generally, at effectively sublogarithmic treewidth. The main device is a list of independent sets indexed by small separator traces or by spare groups of vertices. Each step of an unknown optimal path has a representative on the list. Consecutive representatives are linked using a maximum independent set with prescribed trace on the union of their separators.
+
+\head{1}{The problem}
+Let \(G=(V,E)\) be a finite simple graph with \(n\) vertices. Starting at an independent set \(I\), add or remove one vertex at a time, maintaining independence, until reaching an independent set \(J\). The \emph{value} of this token addition/removal (TAR) path is the minimum cardinality of its states, endpoints included. Let \(\opt\) be the largest such value. An inclusion between two states may stand for several moves: insert or delete the differing vertices one by one. The intermediate sizes never drop below the smaller endpoint [1, §2].
+
+Hoang, Ohsaka, Saito and Tamura [1, Theorem 3.4] gave a scheme in time \(f(k,\varepsilon)n^{O(1)}\). They ask in §1.1, p.~108:5 about approximation schemes for superconstant treewidth, naming \(\log n\) as an example. In the full version [1, Theorem 5.7], the case of small endpoint sets is handled by a parameterized exact algorithm. We instead use the same approximate reachability test at all sizes.
+
+\lead{Theorem 1.} For each integer \(r\ge5\), a deterministic algorithm finds a TAR path of value at least \((1-4/r)\opt\) in time \(2^{O(r^2(k+1))}n^{O(1)}\), where \(k=\tw(G)\).
+
+Fix a positive target \(p\le\min(|I|,|J|)\) and put \(q=\lfloor p/r\rfloor\). Our test accepts every target admitting a path of value at least \(p\). Whenever it accepts, it constructs a path of value at least \(p-4q\). These are different guarantees: acceptance need not certify feasibility at \(p\). We prove them in §§2--4, then analyze the size of the search in §5.
+
+\lead{Where the saving comes from.} One might try to split the graph until every piece can safely be emptied. This can require many bags, and enumerating all their occupancy patterns can cost too much. Instead, separate a large independent set into disjoint reserves. If none can serve the unknown path step, its occupied trace must have grown substantially. This bounds the depth of the search independently of \(n\). When no large reserve remains, we bound the number of possible traces by counting only occupied vertices.
+\newpage
+\head{2}{Separating by independent-set capacity}
+Write \(\alpha(R)\) for the independence number of \(G[R]\), \(\NN(A)\) for the vertices having a neighbor in \(A\), and \(\cc(X)\) for the vertex sets of the connected components of \(G-X\). An \emph{exact trace} on a wall \(X\) specifies the intersection with \(X\), including which wall vertices are absent. A completion of trace \(T\) in domain \(R\) is an independent \(D\subseteq R\) with \(D\cap X=T\). It exists precisely when \(T\subseteq X\cap R\) is independent.
+
+Take a rooted tree decomposition with bag sizes bounded by \(t\ge1\). Thus the bags containing any vertex form a nonempty connected subtree, and each edge occurs in a bag. For each vertex \(v\), let \(\tau(v)\) be its highest bag node. Write \(B_x\) for the bag at a node \(x\) and \(D_x\) for all vertices with highest node in the subtree rooted at \(x\).
+
+\lead{Maximum completions.} A standard dynamic program finds a maximum-cardinality completion in \(2^{O(t)}\) times a polynomial in the input length. At each node index a table by independent subsets of the bag. Enforce membership of \(T\), exclusion of \(X\setminus T\) and exclusion of \(V\setminus R\) locally. Require equal decisions on each parent--child intersection, and count a present vertex only at its highest node. For each parent entry sum the best compatible entries of its children and its own local count, ignoring impossible combinations. Connectivity and edge coverage give a bijection between consistent choices and feasible sets. At most \(4^t\) pairs of entries per tree edge need examination; backtracking recovers a maximizer. In particular we can compute \(\alpha(R)\).
+
+\lead{Lemma 2.} For any \(R\subseteq V\) and integer \(h\ge0\), one can find a union \(Z\) of at most \(\alpha(R)/(h+1)\) bags such that \(\alpha(C\cap R)\le h\) for every \(C\in\cc(Z)\).
+
+\lead{Proof.} Initially \(U=V\) and \(Z=\varnothing\). While \(\alpha(R\cap U)>h\), find a node \(x\) with \(\alpha(R\cap U\cap D_x)>h\) and no strict descendant with this property. Mark \(B_x\) into \(Z\), charge \(h+1\) independent witnesses in \(R\cap U\cap D_x\), and delete \(D_x\cup B_x\) from \(U\). The root ensures existence, and a child-before-parent scan suffices since \(U\) only shrinks.
+
+If \(u\in D_x\) has a neighbor \(v\notin D_x\), a common bag lies below or at \(x\) and \(\tau(v)\) lies strictly above \(x\). Thus \(v\in B_x\). No charged witness has a neighbor in the remaining \(U\), so the witnesses of all iterations form an independent set in \(R\). This proves the bag bound.
+
+Every vertex of \(U\cap D_x\) just before deletion that is outside \(B_x\) belongs to a child region \(D_y\). Any edge from \(D_y\) to its exterior has its exterior endpoint in \(B_x\), by the same argument with the parent of \(y\). Hence these surviving pieces do not connect to each other or to the remaining universe outside \(Z\). Each child region was light by the choice of \(x\), and the final \(U\) is light as well. Later deletions can only split the pieces, proving the claim. \done
+
+It matters that components are taken in the full graph. In a three-leaf star, deleting one occupied leaf leaves the other two connected through the center, even though forbidding that center makes them isolated in the compatible domain.
+\newpage
+\head{3}{Building the list without knowing a path}
+For fixed \(p,q\), our list will cover every independent set \(U\) with \(p\le |U|\le2p\). Each entry, called a \emph{descriptor}, represents an independent set of size at least \(p\). There are two ways to cover \(U\).
+
+\lead{Cut.} The entry is \((X,H)\), where \(H\) is a maximum completion in \(V\) of the trace \(U\cap X\), and \(|U\cap C|\le q\) for every \(C\in\cc(X)\). Its representative is \(H\), and \(X\) is its wall.
+
+\lead{Bank.} The entry represents an independent set \(B\) of size at least \(p\) with at most \(2q\) neighbors in \(U\), that is, \(|U\cap\NN(B)|\le2q\). Its wall is empty. The banks on the list below have size exactly \(p\); we will also use the endpoints as banks.
+
+\lead{Proposition 3.} A covering list can be constructed by branching only when the size of the prescribed occupied trace increases by at least \(q+1\).
+
+\lead{Construction and proof.} Maintain a wall \(Y\) and an independent trace \(A\subseteq Y\) of size at most \(2p\), initially both empty. Compute
+\[
+ R=V\setminus(Y\cup\NN(A)),\qquad L=4r+2,\qquad h=p+2t,\qquad M=2Lh.
+\]
+For coverage, fix any \(U\) in the required range and follow only states with \(A=U\cap Y\). Then \(U\setminus Y\subseteq R\). The algorithm itself does not know \(U\).
+
+\lead{Small domain capacity: \(\alpha(R)<M\).} Apply Lemma 2 to \(R\) with threshold \(q\), obtaining \(Z\). Set \(X=Y\cup Z\). Enumerate independent traces on \(X\) of size at most \(2p\) agreeing with \(A\) on \(Y\). For each trace take a maximum completion \(H\) in the entire graph, and record \((X,H)\) if \(|H|\ge p\). This ends the branch. The trace of \(U\) works: every component after deleting \(X\) lies in a component after deleting \(Z\), and all its \(U\)-vertices belong to \(R\). Also \(|H|\ge |U|\).
+
+\lead{Large domain capacity: \(\alpha(R)\ge M\).} Choose an independent \(W\subseteq R\) of size \(M\). Apply Lemma 2 to \(W\) with threshold \(h\). The resulting \(Z\) has size at most \(2Lt\). At least \(M-2Lt\ge Lh\) members of \(W\) survive outside \(Y\cup Z\). Each component there contains at most \(h\) of them. Greedily group components until reaching \(p\) survivors, then start another group. Each finished group uses fewer than \(p+h\le 2h\) survivors, so we can make \(2r+1=L/2\) disjoint groups. Record \(p\) survivors from each as a bank.
+
+\lead{The dichotomy.} If \(|U\cap(Z\setminus Y)|\le q\), some group meets \(U\) in at most \(q\) vertices since \((2r+1)(q+1)>2p\). Its bank avoids all neighbors in \(A\) by construction, and has no edges to other components. Thus at most \(2q\) members of \(U\) conflict with that bank.
+
+In addition to recording banks, branch on every \(T\subseteq Z\setminus Y\) with \(|T|\ge q+1\), \(A\cup T\) independent and \(|A\cup T|\le2p\). Continue at \((Y\cup Z,A\cup T)\). In the remaining case the full new trace \(T=U\cap(Z\setminus Y)\) occurs. Since \(2r(q+1)>2p\), fewer than \(2r\) descents are possible. \done
+\newpage
+\head{4}{Connecting representatives}
+Augment the list by the two endpoints as banks. To test a pair of descriptors, let \(Z\) be the union of their walls. From \(V\) exclude the neighbors of each bank of the pair; call the remaining domain \(R\). Enumerate every independent trace \(T\subseteq R\cap Z\) with \(|T|\le p\). For each, find any maximum completion \(D\) in \(R\). This is the candidate intermediate set for both sides.
+
+\lead{Bank test.} For a bank \(B\), require \(|D|\ge p-4q\). Since \(D\cap\NN(B)=\varnothing\), we can go from \(B\) to \(B\cup D\) and then to \(D\) with value at least \(p-4q\).
+
+\lead{Cut test.} For a cut \((X,H)\) require
+\[
+ \sigma_X(H,D):=|H\cap D\cap X|+
+       \sum_{C\in\cc(X)}\min\{q,|H\cap C|,|D\cap C|\}\ \ge\ p-3q.
+\]
+Remove the vertices of \(H\cap X\) not in \(D\). In each component in turn delete its whole \(H\)-part and insert its \(D\)-part. Finally add the missing vertices of \(D\cap X\). No two components have an edge between them, and the wall vertices retained throughout belong to both sets. At any moment at most one summand can be missing, so the path value is at least \(\sigma_X(H,D)-q\ge p-4q\).
+
+Join the descriptors by an undirected link if one trace passes both tests. Concatenate the first route with the reverse of the second. A bank route uses at most \(n\) single edits and a cut route at most \(2n\); hence a link takes at most \(4n\) edits. Accept \(p\) exactly when the endpoint banks are connected. A simple path of links then yields the stated soundness guarantee.
+
+\lead{Lemma 4.} If two descriptors cover \(U_1,U_2\) sharing a \(p\)-set \(S\), they are linked.
+
+\lead{Proof.} Set \(W=S\cap R\). Each bank removes at most \(2q\) vertices of \(S\), so \(|W|\ge p-4q\), and \(|W|\ge p-2q\) if a cut is involved. Try the trace \(W\cap Z\). Any maximum completion \(D\) has size at least \(|W|\). This settles every bank test.
+
+For a cut \((X,H)\) covering \(U_i\), we have \(W\cap X\subseteq H\cap D\). In every component \(C\in\cc(X)\), the set \(H\) has at least \(|U_i\cap C|\) vertices: it could replace its part there by \(U_i\cap C\) since their traces agree on \(X\). Similarly \(D\) has at least \(|W\cap C|\) vertices there. Indeed replacing \(D\cap C\) by \(W\cap C\) respects the domain and the entire trace on \(Z\), even if \(C\) meets \(Z\). All exterior neighbors lie in \(X\subseteq Z\) where \(D\) and \(W\) agree. As \(|W\cap C|\le |U_i\cap C|\le q\), we get \(\sigma_X(H,D)\ge|W|\ge p-2q\). \done
+
+Exact traces are essential to this argument. For the single edge \(xy\), take \(X=Z=\{x\}\) and \(W=\{y\}\). An unrestricted maximum independent set could choose \(x\) and lose the only vertex in the off-wall component. Requiring the empty trace prevents this.
+
+\lead{Completeness.} In an unknown path of value at least \(p\), choose a \(p\)-subset in each state. For every step the union of the two chosen subsets is independent by nesting and has size at most \(2p\). Take a covering descriptor for each union. Consecutive descriptors share the intervening chosen subset in their covered sets, so Lemma 4 applies. Each endpoint bank covers the chosen subset at its endpoint as well. This gives a walk in the tested graph; if \(I=J\) no link is needed. The algorithm never enumerates the unknown path.
+\newpage
+\head{5}{Single-exponential dependence on bag size}
+Set \(d=2Lt\) and \(K=6rL\). A large-capacity node of Proposition 3 has \(|Z|\le d\) and thus at most \(2^d\) children. Since there are fewer than \(2r\) descents, every accumulated wall has \(|Y|\le2rd\). In the small-capacity case the added wall \(Z\) satisfies \(|Z|(q+1)\le Mt\). Consequently every terminal wall \(X\) satisfies
+\[
+   |X|p\le 2rdp+rMt=6rLtp+4rLt^2\le Kt(p+t).
+\]
+The term in \(t^2\) prevents simply enumerating every subset when \(p\) is small. The following estimate uses the trace size bound.
+
+\lead{Lemma 5.} If \(mp\le Kt(p+t)\) and \(0\le b\le 2p\), the number \(N_b\) of subsets of an \(m\)-element set of size at most \(b\) is at most \(2^{(2K+8)t}\).
+
+\lead{Proof.} For \(p\ge t\), use \(m\le 2Kt\). Otherwise put \(\ell=\lfloor t/p\rfloor+1\) and \(j=2\ell\). Then \(t\le\ell p\le2t\) and \(m\le2Kt\ell\). The binomial expansion gives
+\[
+ N_b j^m\le \sum_{a=0}^m\binom ma j^{m-a+b}=j^b(j+1)^m.
+\]
+Indeed each subset of size \(a\le b\) contributes at least \(j^m\). For \(0\le a\le j\), induction gives \((j-a)(j+1)^a\le j^{a+1}\), since \((j-a-1)(j+1)\le(j-a)j\) in the induction step. At \(a=\ell\) this yields \((1+1/j)^\ell\le 2\). Now \((1+1/j)^m\le2^{2Kt}\) and \(j^b\le2^{jb}\le2^{8t}\). \done
+
+\lead{List and relay counts.} Enumerate bounded-size subsets directly by combinations, rather than filtering a full power set. Write \(F=2^{(2K+8)t}\). Each node records at most \(F\) descriptors, by Lemma 5 in a terminal call and \(2r+1\le F\) otherwise. A subtree with at most \(a\) further descents records at most \(F2^{a(d+1)}\), by induction using the branching bound. The same estimate bounds the number of nodes. Thus the initial list has at most \(2^{(2K+8)t+2r(d+1)}\) entries. For any pair, Lemma 5 with \(2K\) bounds its relay traces by \(2^{(4K+8)t}\). Local optimization, connected components, path reconstruction and all pairs together take \(2^{O(r^2t)}\) times a fixed polynomial in the input length.
+
+\lead{Completing Theorem 1.} Take the largest accepted \(p\), admitting \(p=0\) via the empty set. Testing in descending order needs at most \(n\) positive tests and no monotonicity hypothesis. By completeness \(p\ge\opt\); return the constructed path and its actual minimum, at least \(p-4\lfloor p/r\rfloor\ge(1-4/r)\opt\).
+
+Without a supplied decomposition, use Bodlaender et al. [2, Theorem I] with successive guesses \(a=1,2,\ldots\). Each call takes \(2^{O(a)}n\) time and certifies \(k>a\) or returns a decomposition of width at most \(5a+4\). By \(a=\max(1,k)\) we have one with \(t=O(k+1)\). Its encoding length is at most the time spent producing it, giving the theorem. The empty graph is immediate. \done
+\newpage
+\head{6}{Consequences and verification}
+\lead{Corollary 6.} For every fixed \(C>0\) there is a PTAS on graphs with \(k\le C\log_2 n\), and an EPTAS whenever \(k\le g(n)\) with \(g(n)=o(\log n)\) at a computable rate.
+
+\lead{Proof.} Let \(s=\lceil1/\varepsilon\rceil\) and take \(r=4(s+1)\). The guaranteed fraction is \(s/(s+1)\ge1/(1+\varepsilon)\). At logarithmic treewidth the running time is polynomial for each fixed \(\varepsilon\). In the second case take a computable \(n_0(r)\) with \(r^2g(n)\le\log_2 n\) for \(n\ge n_0(r)\). Then the polynomial exponent is absolute; for smaller \(n\), use \(k\le n<n_0(r)\) to absorb the exponential into a function of \(r\). Examples include \(O(\log n/\log\log n)\) and \(O(\sqrt{\log n})\). \done
+
+Thus the logarithmic example in [1] admits a PTAS and there are genuinely superconstant regimes with an EPTAS. The argument does not give an exponent independent of \(\varepsilon\) at the full logarithmic boundary. It says nothing about exact reachability at an arbitrary target on that class.
+
+\lead{Why the distinction between a target and its witness matters.} For \(p=r\ge5\), take \(K_{4,4}\) and \(p-4\) isolated vertices. Each endpoint consists of one shore and all isolates. Every path must empty the first shore before adding any vertex of the other, so \(\opt=p-4\). Yet the two endpoint banks link directly through the isolates, accepting \(p\) with \(q=1\). Reporting the accepted target as the achieved value would be wrong.
+
+\lead{Formal scope.} The accompanying Lean 4 development constructs the finite search from a rooted tree decomposition. It proves the separator and covering claims, the trace and list counts, the component exchanges and both implications of the threshold test. In particular \texttt{MaxMin.Rooted.scheme} treats all endpoint pairs at a fixed positive target for the integer choice of \(r\) above, with any correct maximum-completion operator; \texttt{MaxMin.largest} gives the multiplicative guarantee. Such an operator exists by finite maximization. Lean permits unpruned terminal lists: representatives smaller than \(p\) cannot cover any required set, and the program discards them. The dynamic program, single-edit expansion, preprocessing and running time are justified here, not formalized.
+
+\lead{Computational checks.} The exact-integer implementation was compared with literal state-graph search on all labeled graphs through four vertices (10,360 ordered runs over two layouts). Additional tests exercise nonzero slack. On a 1,511-vertex instance with \(p=r=8\), no reserve bank generated at the root connects directly to the start, but a trace branch supplies the needed cut. The returned path has 3,025 edits and value 4 against optimum 8. This tests the implementation, not a lower bound on all algorithms. Separate tests check the separator on 3,818,112 cases and local completion dominance on 512,908 cases, including ties. Finite tests do not establish the uniform theorem.
+
+\lead{Disclosure.} AI assistance was used in the mathematical investigation, drafting, formalization and verification. This is a research preprint, not a peer-reviewed publication.
+
+\par\vspace{4pt}{\color{ink}\Large\bfseries References}\par\vspace{2pt}
+{\small
+[1] H. P. Hoang, N. Ohsaka, R. Saito and Y. Tamura. \emph{On (In)approximability of MaxMin Independent Set Reconfiguration}. ICALP 2026, LIPIcs 374, article 108. \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.108}{doi:10.4230/LIPIcs.ICALP.2026.108}. Full version: \href{https://arxiv.org/abs/2604.26714}{arXiv:2604.26714}.\par
+[2] H. L. Bodlaender, P. G. Drange, M. S. Dregi, F. V. Fomin, D. Lokshtanov and M. Pilipczuk. \emph{A \(O(c^k n)\) 5-Approximation Algorithm for Treewidth}. \href{https://arxiv.org/abs/1304.6321}{arXiv:1304.6321}, Theorem I.\par}
+\end{document}

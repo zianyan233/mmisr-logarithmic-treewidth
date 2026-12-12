@@ -1,0 +1,80 @@
+✔ [986/1001] Built MMBase (1.5s)
+✔ [987/1001] Built MMComponents (1.6s)
+✔ [988/1001] Built MMCount (2.5s)
+✔ [989/1001] Built MMRoute (1.6s)
+✔ [990/1001] Built MMOpt (1.4s)
+✔ [991/1001] Built MMSplit (1.9s)
+✔ [992/1001] Built MMDesc (1.7s)
+✔ [993/1001] Built MMRooted (1.3s)
+✔ [994/1001] Built MMLift (1.6s)
+✔ [995/1001] Built MMGroups (1.7s)
+✔ [996/1001] Built MMBanks (2.4s)
+✔ [997/1001] Built MMBuild (1.7s)
+✔ [998/1001] Built MMSize (1.9s)
+✔ [999/1001] Built MMScheme (1.5s)
+ℹ [1000/1001] Built MMChecks (1.1s)
+info: MMChecks.lean:3:0: 'MaxMin.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:4:0: 'MaxMin.stock_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:5:0: 'MaxMin.provision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:6:0: 'MaxMin.IsInd.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:7:0: 'MaxMin.IsInd.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:8:0: 'MaxMin.TAR.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:9:0: 'MaxMin.TAR.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:10:0: 'MaxMin.TAR.via_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:11:0: 'MaxMin.Cut.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:12:0: 'MaxMin.Cut.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:13:0: 'MaxMin.Cut.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:14:0: 'MaxMin.Layout.policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:15:0: 'MaxMin.leaf_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:16:0: 'MaxMin.harvest_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:17:0: 'MaxMin.explore_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:18:0: 'MaxMin.full_deck' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:19:0: 'MaxMin.mem_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:20:0: 'MaxMin.piece_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:21:0: 'MaxMin.piece_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:22:0: 'MaxMin.piece_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:23:0: 'MaxMin.piece_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:24:0: 'MaxMin.components_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:25:0: 'MaxMin.mem_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:26:0: 'MaxMin.all_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:27:0: 'MaxMin.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:28:0: 'MaxMin.slope' depends on axioms: [propext, Quot.sound]
+info: MMChecks.lean:29:0: 'MaxMin.dilution' depends on axioms: [propext, Quot.sound]
+info: MMChecks.lean:30:0: 'MaxMin.trace_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:31:0: 'MaxMin.Desc.toll_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:32:0: 'MaxMin.Desc.Covers.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:33:0: 'MaxMin.Desc.Covers.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:34:0: 'MaxMin.Desc.Via.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:35:0: 'MaxMin.Desc.Covers.relay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:36:0: 'MaxMin.Desc.Link.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:37:0: 'MaxMin.Desc.link_of_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:38:0: 'MaxMin.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:39:0: 'MaxMin.Cut.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:40:0: 'MaxMin.Cut.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:41:0: 'MaxMin.Cut.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:42:0: 'MaxMin.Walk.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:43:0: 'MaxMin.Walk.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:44:0: 'MaxMin.Eligible.bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:45:0: 'MaxMin.guarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:46:0: 'MaxMin.Valid.existsOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:47:0: 'MaxMin.Opt.dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:48:0: 'MaxMin.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:49:0: 'MaxMin.Rooted.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:50:0: 'MaxMin.Rooted.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:51:0: 'MaxMin.Cut.Mix.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:52:0: 'MaxMin.Cut.Mix.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:53:0: 'MaxMin.Cut.Mix.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:54:0: 'MaxMin.Cut.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:55:0: 'MaxMin.Cut.score_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:56:0: 'MaxMin.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:57:0: 'MaxMin.Rooted.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:58:0: 'MaxMin.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:59:0: 'MaxMin.terminal_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:60:0: 'MaxMin.harvest_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:61:0: 'MaxMin.explore_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:62:0: 'MaxMin.wall_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:63:0: 'MaxMin.endpoint_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:64:0: 'MaxMin.Light.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:65:0: 'MaxMin.Balanced.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MMChecks.lean:66:0: 'MaxMin.Layout.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1001 jobs).
